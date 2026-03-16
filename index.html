@@ -3,154 +3,240 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>FokusKu — Panduan Program Beta Tester (V2)</title>
+<title>FokusKu — Product Kit</title>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
-:root {
-  --teal:    #1A7A6E;
-  --teal2:   #22A090;
-  --tealBg:  #E8F5F3;
-  --tealLine:#B8DDD9;
-  --amber:   #C17D2E;
-  --amberBg: #FFF3DC;
-  --amberLn: #F0D5A0;
-  --ink:     #2C2416;
-  --slate:   #6B5C42;
-  --muted:   #9B8E7A;
-  --line:    #EDE5D4;
-  --bg:      #FDFAF5;
-  --cream:   #F5EDD8;
-  --white:   #FFFFFF;
-  --red:     #C0392B;
-  --green:   #1A7A4A;
+:root{
+  --teal:#1A7A6E; --teal2:#22A090; --tealBg:#E8F5F3; --tealLine:#B8DDD9;
+  --amber:#C17D2E; --amberBg:#FFF3DC; --amberLn:#F0D5A0;
+  --ink:#2C2416; --slate:#6B5C42; --muted:#9B8E7A;
+  --line:#EDE5D4; --bg:#FDFAF5; --cream:#F5EDD8; --white:#FFFFFF;
 }
-*{ box-sizing:border-box; margin:0; padding:0; }
-html,body{ background:var(--bg); font-family:'Plus Jakarta Sans',sans-serif; color:var(--ink); }
-.wrap{ max-width:680px; margin:0 auto; padding:0 0 80px; }
-.hero{ background:linear-gradient(150deg,#0B2218 0%,#0F4C35 50%,#1A7A6E 100%); padding:52px 32px 40px; position:relative; overflow:hidden; }
-.hero-inner{ position:relative; z-index:1; }
-.hero-badge{ display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:5px 14px; font-size:11px; font-weight:700; color:rgba(255,255,255,0.9); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px; }
-.hero-title{ font-family:'Crimson Pro',serif; font-size:36px; color:#fff; line-height:1.2; margin-bottom:8px; }
-.hero-sub{ font-size:13px; color:rgba(255,255,255,0.65); line-height:1.7; max-width:480px; }
-.tabs{ display:flex; overflow-x:auto; background:var(--white); border-bottom:2px solid var(--line); position:sticky; top:0; z-index:20; }
-.tab{ flex-shrink:0; padding:14px 18px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px; white-space:nowrap; transition:all 0.2s; }
-.tab.active{ color:var(--teal); border-bottom-color:var(--teal); }
-.doc{ display:none; padding:28px 32px; }
-.doc.active{ display:block; animation:fadeIn 0.3s ease both; }
-.doc-eyebrow{ font-size:10px; font-weight:700; letter-spacing:2.5px; color:var(--teal); text-transform:uppercase; margin-bottom:6px; }
-.doc-title{ font-family:'Crimson Pro',serif; font-size:28px; color:var(--ink); line-height:1.3; margin-bottom:6px; }
-.doc-sub{ font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid var(--line); }
-.template-box{ background:var(--white); border:1.5px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:16px; position:relative; }
-.template-label{ font-size:10px; font-weight:700; color:var(--teal); letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
-.template-text{ font-size:13px; color:var(--ink); line-height:1.8; white-space:pre-line; font-family:'Crimson Pro',serif; }
-.copy-btn{ background:var(--tealBg); border:1px solid var(--tealLine); border-radius:8px; padding:4px 10px; font-size:10px; font-weight:700; color:var(--teal); cursor:pointer; }
-.card{ background:var(--white); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:14px; }
-.card-amber{ background:var(--amberBg); border-color:var(--amberLn); }
-.checklist{ display:flex; flex-direction:column; gap:8px; }
-.check-row{ display:flex; align-items:flex-start; gap:10px; padding:10px 14px; background:var(--white); border:1px solid var(--line); border-radius:12px; }
-.check-text{ font-size:12px; color:var(--slate); line-height:1.5; }
-.action-bar{ position:fixed; bottom:24px; right:24px; z-index:100; }
-.action-btn{ background:var(--teal); border:none; border-radius:14px; padding:12px 18px; font-size:13px; font-weight:700; color:#fff; cursor:pointer; box-shadow:0 4px 20px rgba(26,122,110,0.4); }
-@keyframes fadeIn{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);}
+.wrap{max-width:600px;margin:0 auto;padding:0 20px 80px;}
+
+/* HERO */
+.hero{background:linear-gradient(150deg,#0B2218 0%,#0F4C35 50%,#1A7A6E 100%);padding:48px 24px 36px;margin:0 -20px 32px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.hero-inner{position:relative;z-index:1;}
+.badge{display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 14px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.hero-title{font-family:'Crimson Pro',serif;font-size:30px;color:#fff;line-height:1.2;margin-bottom:6px;}
+.hero-title em{font-style:italic;color:rgba(255,255,255,0.7);}
+.hero-sub{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.7;}
+
+/* SECTION HEADER */
+.sec-head{display:flex;align-items:center;gap:10px;margin:32px 0 16px;}
+.sec-num{width:32px;height:32px;border-radius:10px;background:var(--teal);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sec-title{font-family:'Crimson Pro',serif;font-size:22px;color:var(--ink);}
+.sec-divider{height:2px;background:linear-gradient(90deg,var(--teal),transparent);margin-bottom:16px;border-radius:2px;}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(44,36,22,0.05);}
+.card-teal{background:var(--tealBg);border-color:var(--tealLine);}
+.card-amber{background:var(--amberBg);border-color:var(--amberLn);}
+
+/* STEPS */
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);}
+.step:last-child{border-bottom:none;}
+.step-n{width:28px;height:28px;border-radius:8px;background:var(--teal);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-t{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.step-d{font-size:12px;color:var(--slate);line-height:1.6;}
+
+/* TBOX */
+.tbox{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.tbox-label{font-size:9px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.tbox-text{font-size:13px;color:var(--ink);line-height:1.85;white-space:pre-line;}
+.copy-btn{background:var(--teal);border:none;border-radius:8px;padding:5px 12px;font-size:10px;font-weight:700;color:#fff;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0;}
+
+/* FAQ */
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;}
+.faq-q{padding:13px 16px;font-size:13px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.faq-q:hover{background:var(--bg);}
+.faq-body{display:none;padding:0 16px 14px;}
+.faq-body.open{display:block;}
+.faq-context{font-size:11px;color:var(--muted);font-style:italic;margin-bottom:10px;padding-top:8px;border-top:1px solid var(--line);}
+.faq-answer-box{background:var(--tealBg);border:1px solid var(--tealLine);border-radius:10px;padding:12px 14px;}
+.faq-answer-label{font-size:9px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between;}
+.faq-answer-text{font-size:12px;color:var(--ink);line-height:1.85;white-space:pre-line;}
+
+/* FEATURE GRID */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.feat-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center;}
+.feat-emoji{font-size:26px;margin-bottom:6px;}
+.feat-name{font-size:12px;font-weight:700;color:var(--ink);}
+.feat-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
+
+p{font-size:13px;color:var(--slate);line-height:1.8;margin-bottom:8px;}
+@media(max-width:480px){.feat-grid{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-badge">🎯 Program Beta Tester V2</div>
-    <div class="hero-title">Kit Lengkap<br/><em>FokusKu Testing</em></div>
-    <div class="hero-sub">Semua dokumen dengan link baru: <strong>https://myfocusv2.vercel.app/</strong></div>
+    <div class="badge">🎯 FokusKu — Product Kit</div>
+    <div class="hero-title">Deskripsi Produk &<br/><em>Skrip Jawaban Lengkap</em></div>
+    <div class="hero-sub">Untuk leader & tester. Scroll ke bawah untuk semua isi.</div>
   </div>
 </div>
 
-<div class="tabs">
-  <div class="tab active" onclick="showDoc('d1',this)">📋 Brief Leader</div>
-  <div class="tab" onclick="showDoc('d2',this)">📸 Template Caption</div>
-  <div class="tab" onclick="showDoc('d5',this)">💰 Anggaran</div>
+<div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Apa itu FokusKu?</div></div>
+<div class="sec-divider"></div>
+
+<div class="card card-teal" style="margin-bottom:14px;">
+  <div style="font-size:10px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">⚡ Satu Kalimat</div>
+  <div style="font-family:'Crimson Pro',serif;font-size:17px;color:var(--teal);font-style:italic;line-height:1.5;">"FokusKu adalah app timer fokus + jurnal harian + AI coach yang membantu kamu kerja dan belajar lebih produktif setiap hari."</div>
 </div>
 
-<div class="doc active" id="d1">
-  <div class="doc-eyebrow">Dokumen 1</div>
-  <div class="doc-title">Brief untuk Leader 👔</div>
-  <div class="doc-sub">Kirim teks ini ke WhatsApp leader. URL telah diperbarui.</div>
-
-  <div class="template-box">
-    <div class="template-label"><span>📱 Pesan Rekrutmen</span><button class="copy-btn" onclick="copyText('recruit-leader')">Copy</button></div>
-    <div class="template-text" id="recruit-leader">Hei [nama]! 👋
-
-Aku lagi launch app produktivitas namanya *FokusKu* — timer fokus, jurnal harian, dan AI coach dalam satu app. Lagi cari orang yang bisa bantu jadi *Leader Beta Tester*.
-
-*Tugasnya simpel:*
-✅ Cari 2 teman yang mau coba app ini (7 hari)
-✅ Kamu sendiri pakai app minimal 5 hari
-✅ Posting testimoni di WA Story + IG Story kamu
-
-*Bayarannya:*
-💰 Kamu: *Rp 150.000*
-💰 2 teman kamu: *Rp 50.000* each
-
-*App-nya:* Gratis, buka di: https://myfocusv2.vercel.app/
-
-Mau? Nanti aku kirim panduan lengkapnya! 🙏</div>
-  </div>
-
-  <div class="template-box">
-    <div class="template-label"><span>📋 Panduan Link</span><button class="copy-btn" onclick="copyText('guide-link')">Copy</button></div>
-    <div class="template-text" id="guide-link">Cara Install FokusKu:
-1. Buka Chrome/Safari: https://myfocusv2.vercel.app/
-2. Tap titik tiga (⋮) atau icon share
-3. Pilih "Add to Home Screen" / "Tambahkan ke layar utama"</div>
-  </div>
+<div class="card" style="margin-bottom:14px;">
+  <div style="font-size:10px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">📝 Penjelasan 3 Kalimat</div>
+  <p style="margin:0;font-size:13px;color:var(--slate);line-height:1.8;">FokusKu adalah app produktivitas buatan Indonesia yang menggabungkan <strong>timer fokus Pomodoro</strong>, <strong>jurnal harian</strong>, dan <strong>AI Coach personal</strong> dalam satu tempat. Kamu bisa set timer 25 menit untuk fokus kerja tanpa gangguan, lalu tulis refleksi harianmu, dan AI akan menganalisis pola produktivitasmu dan kasih saran spesifik. Gratis, bisa diinstall langsung di HP tanpa perlu ke Play Store.</p>
 </div>
 
-<div class="doc" id="d2">
-  <div class="doc-eyebrow">Dokumen 2</div>
-  <div class="doc-title">Template Caption 📸</div>
-  <div class="template-box">
-    <div class="template-label"><span>💬 WA Story #1</span><button class="copy-btn" onclick="copyText('wa1')">Copy</button></div>
-    <div class="template-text" id="wa1">Udah seminggu nyobain app *FokusKu* 🎯
-
-Jujur timer Pomodoro-nya beneran bikin disiplin. Ada AI Coach-nya juga yang kasih saran personal. Gratis & enteng banget!
-
-Cobain di sini: https://myfocusv2.vercel.app/</div>
-  </div>
-
-  <div class="template-box">
-    <div class="template-label"><span>📸 IG Story #1</span><button class="copy-btn" onclick="copyText('ig1')">Copy</button></div>
-    <div class="template-text" id="ig1">✨ 7 hari pakai FokusKu
-
-Ini app timer fokus + jurnal harian + AI Coach buatan lokal. Aesthetic & ngebantu banget buat deep work.
-
-Gratis & bisa install langsung dari browser: https://myfocusv2.vercel.app/
-
-#produktivitas #fokusku #pomodoro</div>
-  </div>
+<div class="feat-grid">
+  <div class="feat-card"><div class="feat-emoji">⏱</div><div class="feat-name">Timer Fokus</div><div class="feat-desc">Pomodoro 25 menit atau Deep Work. Bunyi & getar saat selesai.</div></div>
+  <div class="feat-card"><div class="feat-emoji">📓</div><div class="feat-name">Jurnal Harian</div><div class="feat-desc">Renungan pagi & refleksi malam. Mood tracker + prompt inspiratif.</div></div>
+  <div class="feat-card"><div class="feat-emoji">📊</div><div class="feat-name">Statistik</div><div class="feat-desc">Grafik fokus 7 hari, streak harian, total menit fokus.</div></div>
+  <div class="feat-card"><div class="feat-emoji">🤖</div><div class="feat-name">AI Coach</div><div class="feat-desc">AI baca data kamu → kasih analisis & motivasi personal.</div></div>
 </div>
 
-<div class="doc" id="d5">
-  <div class="doc-title">Checklist Akhir ✅</div>
-  <div class="card card-amber">
-    <div class="checklist">
-      <div class="check-row"><div class="check-text"><strong>URL Valid:</strong> https://myfocusv2.vercel.app/</div></div>
-      <div class="check-row"><div class="check-text"><strong>Fee Leader:</strong> Rp 150.000 (setelah tugas selesai)</div></div>
-      <div class="check-row"><div class="check-text"><strong>Fee Tester:</strong> Rp 50.000 (per orang)</div></div>
+<div class="card card-amber">
+  <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:8px;">🎯 Cocok untuk siapa?</div>
+  <div style="font-size:12px;color:var(--slate);line-height:1.9;">🎓 Pelajar & mahasiswa yang susah fokus belajar<br/>💼 Karyawan & WFH yang mudah terdistraksi<br/>💻 Freelancer yang perlu manage waktu sendiri<br/>📱 Siapapun yang sering prokrastinasi</div>
+</div>
+
+<div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Cara Install di HP</div></div>
+<div class="sec-divider"></div>
+
+<div class="card card-teal" style="margin-bottom:14px;">
+  <div style="font-size:12px;color:var(--teal);font-weight:700;">⚡ Tidak perlu Play Store! Install langsung dari browser dalam 30 detik.</div>
+</div>
+
+<div class="card" style="margin-bottom:14px;">
+  <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:10px;">📱 Android (Chrome)</div>
+  <div class="step"><div class="step-n">1</div><div><div class="step-t">Buka Chrome</div><div class="step-d">Harus Chrome, bukan browser bawaan HP</div></div></div>
+  <div class="step"><div class="step-n">2</div><div><div class="step-t">Buka link app</div><div class="step-d">Ketik atau tap: <strong>https://myfocusv2.vercel.app/</strong></div></div></div>
+  <div class="step"><div class="step-n">3</div><div><div class="step-t">Tap "Tambahkan ke layar utama"</div><div class="step-d">Muncul otomatis di bawah. Kalau tidak muncul: tap ⋮ pojok kanan atas → "Tambahkan ke layar utama"</div></div></div>
+  <div class="step"><div class="step-n">4</div><div><div class="step-t">Tap "Tambah" → Selesai! ✅</div><div class="step-d">Icon FokusKu muncul di home screen</div></div></div>
+</div>
+
+<div class="card" style="margin-bottom:14px;">
+  <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:10px;">🍎 iPhone / iOS (Safari)</div>
+  <div class="step"><div class="step-n">1</div><div><div class="step-t">Buka Safari</div><div class="step-d">HARUS Safari — bukan Chrome atau browser lain</div></div></div>
+  <div class="step"><div class="step-n">2</div><div><div class="step-t">Buka link app</div><div class="step-d"><strong>https://myfocusv2.vercel.app/</strong></div></div></div>
+  <div class="step"><div class="step-n">3</div><div><div class="step-t">Tap ikon Share</div><div class="step-d">Kotak dengan panah ke atas di bagian bawah layar</div></div></div>
+  <div class="step"><div class="step-n">4</div><div><div class="step-t">Tap "Tambahkan ke Layar Utama"</div><div class="step-d">Scroll ke bawah di menu share untuk menemukannya</div></div></div>
+  <div class="step"><div class="step-n">5</div><div><div class="step-t">Tap "Tambah" → Selesai! ✅</div><div class="step-d">Icon FokusKu muncul di home screen iPhone kamu</div></div></div>
+</div>
+
+<div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Skrip Jawaban Pertanyaan</div></div>
+<div class="sec-divider"></div>
+<p style="margin-bottom:16px;">Tap pertanyaan untuk lihat jawaban siap kirim. Klik <strong>Copy</strong> lalu paste ke WA.</p>
+
+<div class="faq-item">
+  <div class="faq-q" onclick="toggleQ(this)">❓ "Ini app apaan sih?" <span>▼</span></div>
+  <div class="faq-body">
+    <div class="faq-context">Pertanyaan paling umum dari yang lihat posting tester.</div>
+    <div class="faq-answer-box">
+      <div class="faq-answer-label"><span>✏️ SKRIP — COPY & KIRIM</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+      <div class="faq-answer-text">FokusKu itu app timer fokus buat yang sering susah konsen kerja/belajar 😄
+
+Intinya: set timer 25 menit, fokus ngerjain satu hal, habis bunyi istirahat 5 menit. Udah terbukti ampuh, namanya teknik Pomodoro.
+
+Bedanya dari app timer biasa: ada jurnal harian + AI yang bisa analisis pola kerja kamu dan kasih saran yang spesifik. Gratis, langsung install dari browser HP.
+
+Mau coba? 👉 https://myfocusv2.vercel.app/</div>
     </div>
   </div>
 </div>
+
+<div class="faq-item">
+  <div class="faq-q" onclick="toggleQ(this)">❓ "Harus download dari Play Store?" <span>▼</span></div>
+  <div class="faq-body">
+    <div class="faq-context">Banyak yang langsung mundur kalau harus download APK asing.</div>
+    <div class="faq-answer-box">
+      <div class="faq-answer-label"><span>✏️ SKRIP</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+      <div class="faq-answer-text">Nggak perlu Play Store sama sekali! 🙌
+
+Tinggal buka link-nya di Chrome → nanti muncul opsi "Tambahkan ke layar utama" → tap → langsung ada icon-nya di HP kayak app biasa.
+
+Atau kalau males install, bisa langsung dipakai dari browser aja. Tetap berfungsi penuh kok!
+
+Link: https://myfocusv2.vercel.app/</div>
+    </div>
+  </div>
 </div>
 
-<div class="action-bar"><button class="action-btn" onclick="window.print()">🖨️ Simpan PDF</button></div>
+<div class="sec-head"><div class="sec-num">4</div><div class="sec-title">Pesan Siap Kirim ke WA</div></div>
+<div class="sec-divider"></div>
 
-<script>
-function showDoc(id, tabEl) {
-  document.querySelectorAll('.doc').forEach(d => d.classList.remove('active'))
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
-  document.getElementById(id).classList.add('active'); tabEl.classList.add('active');
+<div class="tbox">
+  <div class="tbox-label"><span>📱 Ajakan Tester — Singkat</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+  <div class="tbox-text">Hei [nama]! Ada app produktivitas baru nih namanya *FokusKu* 🎯
+
+Lagi cari tester yang mau coba 5-7 hari + kasih feedback. Dapat *Rp 50rb* kalau kamu posting testi di WA/IG.
+
+App-nya gratis, install dari HP langsung, ada timer fokus + jurnal + AI coach. Cocok buat yang sering susah konsen kerja/belajar.
+
+Mau? Link: https://myfocusv2.vercel.app/</div>
+</div>
+
+<div class="tbox">
+  <div class="tbox-label"><span>📱 Ajakan Tester — Detail</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+  <div class="tbox-text">Hei [nama]! Boleh minta tolong nggak? 😊
+
+Aku lagi bantu teman yang develop app produktivitas namanya *FokusKu*. Dia butuh tester yang mau:
+
+✅ Install app di HP (gampang, dari browser aja)
+✅ Pakai minimal 3-5 hari
+✅ Posting testi di WA Story + IG Story
+✅ Isi form feedback singkat
+
+*Dapet apa:*
+💰 Rp 50.000 setelah posting
+🎁 Akses gratis kalau nanti ada versi premium
+
+Link app: https://myfocusv2.vercel.app/
+Tertarik? 🙏</div>
+</div>
+
+<div class="tbox">
+  <div class="tbox-label"><span>📱 Jawaban Story yang Nanya</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+  <div class="tbox-text">Hei! Ini app namanya *FokusKu* 🎯
+
+App timer fokus + jurnal harian + AI Coach. Gratis, Bahasa Indonesia, install dari browser HP langsung.
+
+Cocok buat yang sering prokrastinasi atau susah fokus. Aku udah coba [X] hari, lumayan bikin lebih disiplin!
+
+Mau coba? → https://myfocusv2.vercel.app/</div>
+</div>
+
+<div style="background:var(--amberBg);border:1px solid var(--amberLn);border-radius:14px;padding:14px 16px;margin-top:20px;">
+  <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px;">⚠️ Ingat! Sebelum share ke siapapun</div>
+  <div style="font-size:12px;color:var(--slate);line-height:1.7;">URL app sudah terpasang: <strong>https://myfocusv2.vercel.app/</strong> — siap disebarkan! ✅</div>
+</div>
+
+</div><script>
+function toggleQ(el){
+  const body = el.nextElementSibling
+  body.classList.toggle('open')
+  const arr = el.querySelector('span:last-child')
+  arr.textContent = body.classList.contains('open') ? '▲' : '▼'
 }
-function copyText(id) {
-  const text = document.getElementById(id).innerText;
-  navigator.clipboard.writeText(text).then(() => alert('Teks disalin!'));
+function cp(btn){
+  const text = btn.closest('.faq-answer-box, .tbox').querySelector('.faq-answer-text, .tbox-text').innerText
+  navigator.clipboard.writeText(text).then(()=>{
+    const o = btn.textContent; btn.textContent='✅';
+    setTimeout(()=>btn.textContent=o, 2000)
+  }).catch(()=>{
+    const ta=document.createElement('textarea'); ta.value=text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    const o=btn.textContent; btn.textContent='✅';
+    setTimeout(()=>btn.textContent=o,2000)
+  })
 }
 </script>
 </body>
